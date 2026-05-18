@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Chat Analyzer Report</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #121212;
+            color: #E0E0E0;
+        }
+        .card {
+            background-color: #1E1E1E;
+            border: 1px solid #333;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+        .card-header {
+            background-color: #2D2D2D;
+            border-bottom: 1px solid #333;
+            font-weight: 600;
+            border-radius: 12px 12px 0 0 !important;
+        }
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #4CAF50;
+        }
+        .plot-container {
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+        }
+        .header-title {
+            margin-top: 40px;
+            margin-bottom: 30px;
+            font-weight: 700;
+            text-align: center;
+            color: #FFFFFF;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="header-title">WhatsApp Analytics Dashboard 📊</h1>
+        
+        <div class="row text-center mb-4">
+            <div class="col-md-3">
+                <div class="card p-3">
+                    <div class="text-muted">Total Messages</div>
+                    <div class="stat-value">{{ total_messages }}</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card p-3">
+                    <div class="text-muted">Unique Participants</div>
+                    <div class="stat-value" style="color: #2196F3;">{{ unique_users }}</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card p-3">
+                    <div class="text-muted">Positive Messages</div>
+                    <div class="stat-value" style="color: #8BC34A;">{{ pos_count }}</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card p-3">
+                    <div class="text-muted">Toxicity Percentage</div>
+                    <div class="stat-value" style="color: #F44336;">{{ toxicity_percent }}%</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">Activity Timeline</div>
+                    <div class="card-body plot-container">
+                        {{ messages_per_day | safe }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">Sentiment Timeline</div>
+                    <div class="card-body plot-container">
+                        {{ sentiment_timeline | safe }}
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">Emotion Distribution</div>
+                    <div class="card-body plot-container">
+                        {{ emotion_distribution | safe }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">User Participation</div>
+                    <div class="card-body plot-container">
+                        {{ user_participation | safe }}
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">Hourly Activity Heatmap</div>
+                    <div class="card-body plot-container">
+                        {{ hourly_heatmap | safe }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header text-center">Conversation Word Cloud</div>
+                    <div class="card-body text-center">
+                        {{ wordcloud | safe }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mb-5 mt-4 text-muted">
+            <small>Generated Offline locally. Data privacy preserved.</small>
+        </div>
+    </div>
+</body>
+</html>
